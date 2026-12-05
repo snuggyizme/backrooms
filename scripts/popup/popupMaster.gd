@@ -3,50 +3,60 @@
 ## Controls and creates popups (e.g. item tooltips, block functionalities)
 class_name PopupMaster extends Control
 
-signal popupButtonPressed(popupTag: StringName, buttonTag: StringName)
+signal popupButtonPressed(tag: int)
 
 const POPUP_SCENE: PackedScene = preload("res://scenes/popup.tscn")
-const DARK_PANEL_STYLEBOX: StyleBoxFlat = null
+const DARK_PANEL_STYLEBOX: StyleBoxFlat = preload("res://resources/rowDark.tres")
 
-var items: Dictionary[StringName, Node]
+var items: Dictionary[int, Node]
 
 func _ready() -> void:
 	Refs.popupMaster = self
 
 func create(
-	def: PopupDefinition,
+	title: String,
+	def: Array[PopupRow],
 	pos: Vector2,
-	tag: StringName,
-	rowTags: Array[StringName]
-) -> void:
+) -> Array[int]:
 	print("{PopupMaster}: Called create()")
 	
 	var popup: PanelContainer = POPUP_SCENE.instantiate()
-	var rowAddPoint: VBoxContainer = popup.get_child(1)
+	var rowAddPoint: VBoxContainer = popup.get_child(0)
+	var titleLabel: Label = popup.get_node("VBoxContainer/Title")
 	
-	for i: int in range(def.rows.size()):
-		var rowDef: PopupRow = def.rows[i]
+	titleLabel.text = title
+	
+	var tags: Array[int]
+	
+	for i: int in range(def.size()):
+		var rowDef: PopupRow = def[i]
 		var row: PanelContainer = rowDef.getScene().instantiate()
-		var rowTag: StringName = rowTags[i]
+		var tag: int = randi()
 		
 		if rowDef.dark:
 			row.add_theme_stylebox_override("panel", DARK_PANEL_STYLEBOX)
 		
+		# Type specific init
 		if rowDef is TextPopupRow:
 			var label: Label = row.get_node("Label")
-			items[rowTag] = label
-			
-			
+			label.text = rowDef.text
+			items[tag] = label
 		elif rowDef is ButtonPopupRow:
-			items[rowTag] = row.get_node("Button")
+			var button: Button = row.get_node("Button")
+			button.text = rowDef.buttonText
+			button.pressed.connect(popupButtonPressed.emit.bind(tag))
+			items[tag] = button
 		
 		rowAddPoint.add_child(row)
+		tags.append(tag)
 	
 	print("{PopupMaster}: Adding popup to scene")
 	add_child(popup)
 	
 	var fitPos: Vector2 = findFittingPos(pos, popup.size)
 	popup.global_position = fitPos
+	
+	return tags
 
 func findFittingPos(pos: Vector2, popupSize: Vector2) -> Vector2:
 	var viewportRect: Rect2 = get_viewport_rect()
@@ -69,11 +79,11 @@ func findFittingPos(pos: Vector2, popupSize: Vector2) -> Vector2:
 		clampf(pos.y, viewportRect.position.y, viewportRect.end.y - popupSize.y)
 	)
 
-func updateLabel(labelTag: StringName, text: String) -> void:
+func updateLabel(labelTag: int, text: String) -> void:
 	var label: Label = getItem(labelTag) as Label
 	label.text = text
 
-func getItem(tag: StringName) -> Node:
+func getItem(tag: int) -> Node:
 	if not items.has(tag):
 		return null
 	

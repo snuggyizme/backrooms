@@ -1,8 +1,26 @@
 [gd_scene format=3 uid="uid://defu4bf2mj05p"]
 
+[ext_resource type="StyleBox" uid="uid://blrdij1xjaykk" path="res://resources/row.tres" id="1_du2ju"]
+[ext_resource type="FontFile" uid="uid://d3xrspiiursvi" path="res://fonts/DMMono-Medium.ttf" id="2_tgxk1"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_du2ju"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tgxk1"]
+bg_color = Color(0.01773239, 0.017732395, 0.017732374, 0.36078432)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_du2ju"]
+bg_color = Color(0.4313402, 0.43134028, 0.43134007, 0.36078432)
+
 [node name="ButtonPopupRow" type="PanelContainer" unique_id=549687198]
 offset_right = 40.0
 offset_bottom = 40.0
+theme_override_styles/panel = ExtResource("1_du2ju")
 
 [node name="Button" type="Button" parent="." unique_id=1126349182]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_tgxk1")
+theme_override_font_sizes/font_size = 5
+theme_override_styles/normal = SubResource("StyleBoxEmpty_du2ju")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_tgxk1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_du2ju")
+alignment = 0

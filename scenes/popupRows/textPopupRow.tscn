@@ -1,10 +1,15 @@
 [gd_scene format=3 uid="uid://rfncgx33gsx3"]
 
+[ext_resource type="StyleBox" uid="uid://blrdij1xjaykk" path="res://resources/row.tres" id="1_p5bue"]
+[ext_resource type="FontFile" uid="uid://d3xrspiiursvi" path="res://fonts/DMMono-Medium.ttf" id="2_1o6db"]
+
 [node name="TextPopupRow" type="PanelContainer" unique_id=549687198]
 offset_right = 40.0
 offset_bottom = 40.0
+theme_override_styles/panel = ExtResource("1_p5bue")
 
 [node name="Label" type="Label" parent="." unique_id=854217820]
 layout_mode = 2
-theme_override_font_sizes/font_size = 11
+theme_override_fonts/font = ExtResource("2_1o6db")
+theme_override_font_sizes/font_size = 5
 text = "x"

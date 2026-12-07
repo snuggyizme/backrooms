@@ -34,7 +34,9 @@ func create(
 		var tag: int = randi()
 		
 		if rowDef.dark:
+			print("{PopupMaster}: Set panel to dark")
 			row.add_theme_stylebox_override("panel", DARK_PANEL_STYLEBOX)
+			print("{PopupMaster}: After setting, panel stylebox = ", row.get_theme_stylebox("panel"))
 		
 		# Type specific init
 		if rowDef is TextPopupRow:

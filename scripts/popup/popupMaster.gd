@@ -32,7 +32,7 @@ func create(
 		var rowDef: PopupRow = def[i]
 		var row: PanelContainer = rowDef.getScene().instantiate()
 		var tag: int = randi()
-		
+			
 		if rowDef.dark:
 			print("{PopupMaster}: Set panel to dark")
 			row.add_theme_stylebox_override("panel", DARK_PANEL_STYLEBOX)

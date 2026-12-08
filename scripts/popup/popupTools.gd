@@ -2,7 +2,7 @@ class_name PT extends Node
 
 static func r(dark: bool = false) -> PopupRow:
 	var row := PopupRow.new()
-	row.dark = true
+	row.dark = dark
 	return row
 
 static func t(base: PopupRow, text: String) -> TextPopupRow:

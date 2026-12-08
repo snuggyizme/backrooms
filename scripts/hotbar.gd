@@ -12,6 +12,8 @@ const SELECTED: StyleBoxTexture = preload("res://resources/hotbarSelected.tres")
 @export var offsetTransformDoA: bool = true
 @export var offsetTransformDoB: bool = true
 
+var skipAnimation: bool = true
+
 @onready var containers: Array[PanelContainer] = [
 	$"CC/HotbarContainer1",
 	$"CC/HotbarContainer2",
@@ -24,13 +26,18 @@ const SELECTED: StyleBoxTexture = preload("res://resources/hotbarSelected.tres")
 	$"CC/HotbarContainer9",
 	$"CC/HotbarContainer10",
 ]
-@onready var hotbarIndex: int = 0:
+@onready var hotbarIndex: int:
 	set(x):
 		hotbarIndex = x
+		
 		for i: int in range(containers.size()):
 			containers[i].add_theme_stylebox_override(
 				"panel", SELECTED if ( i == x ) else UNSELECTED
 			)
+		
+		if skipAnimation:
+			skipAnimation = false
+			return
 		
 		var container: PanelContainer = containers[x]
 		
@@ -51,6 +58,10 @@ const SELECTED: StyleBoxTexture = preload("res://resources/hotbarSelected.tres")
 			0.0,
 			offsetTransformTimeB if ( offsetTransformDoB ) else 0.0
 		)
+
+func _ready() -> void:
+	await get_tree().physics_frame
+	hotbarIndex = 0
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if ( event.pressed ) and !( event.echo ) and ( event is InputEventKey ):
